@@ -1,0 +1,212 @@
+/* Réinitialisation de base et boîte modèle propre */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Styles généraux de la page */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    line-height: 1.5;
+}
+
+/* Conteneur centré avec marges latérales confortables */
+.conteneur {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* En-tête et barre de navigation */
+.en-tete {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.en-tete-contenu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.logo {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.menu-nav {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.menu-nav a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.menu-nav a:hover {
+    color: #38bdf8;
+}
+
+/* Bandeau d'introduction */
+.hero {
+    background-color: #e0f2fe;
+    padding: 48px 0;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    color: #0c4a6e;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 0 auto 20px;
+    color: #334155;
+}
+
+.bouton-principal {
+    display: inline-block;
+    background-color: #0284c7;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.bouton-principal:hover {
+    background-color: #0369a1;
+}
+
+/* Section produits */
+.section-produits {
+    padding: 56px 0;
+}
+
+.section-produits h2 {
+    font-size: 1.75rem;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.sous-titre {
+    text-align: center;
+    color: #475569;
+    margin-bottom: 32px;
+}
+
+/* Grille responsive : 1 colonne par défaut (mobile) */
+.grille-produits {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+/* Fiche produit individuelle */
+.carte-produit {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.carte-produit img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.carte-contenu {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.carte-contenu h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+
+.carte-contenu p {
+    color: #475569;
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+    flex-grow: 1;
+}
+
+/* Bouton "Acheter maintenant" */
+.bouton-achat {
+    display: inline-block;
+    text-align: center;
+    background-color: #0f172a;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.bouton-achat:hover {
+    background-color: #0284c7;
+}
+
+/* Pied de page */
+.pied-de-page {
+    background-color: #0f172a;
+    color: #cbd5e1;
+    padding: 24px 0;
+    margin-top: 24px;
+}
+
+.pied-contenu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+/* Requête média : écrans moyens (tablettes à partir de 640px) -> 2 colonnes */
+@media (min-width: 640px) {
+    .grille-produits {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 2.4rem;
+    }
+
+    .pied-contenu {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+}
+
+/* Requête média : grands écrans (ordinateurs de bureau à partir de 1024px) -> 4 colonnes */
+@media (min-width: 1024px) {
+    .grille-produits {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
